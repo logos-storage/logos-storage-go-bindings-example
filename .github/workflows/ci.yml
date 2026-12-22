@@ -38,9 +38,12 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # The Windows image doesn't have unzip any more
+      - name: Install unzip (Windows)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
+
       - name: Fetch artifacts
-        # On Windows, unzip is only in the PATH of Git Bash
-        shell: bash
         env:
             OS: ${{ matrix.target.name }}
             ARCH: ${{ matrix.target.cpu }}
