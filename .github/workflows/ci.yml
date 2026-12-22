@@ -39,6 +39,8 @@ jobs:
           go-version-file: go.mod
 
       - name: Fetch artifacts
+        # On Windows, unzip is only in the PATH of Git Bash
+        shell: bash
         env:
             OS: ${{ matrix.target.name }}
             ARCH: ${{ matrix.target.cpu }}
