@@ -12,6 +12,8 @@ import (
 func main() {
 	node, err := storage.New(storage.Config{
 		BlockRetries: 5,
+		// Without BootstrapNodes, Nat must be extip:<IP>.
+		Nat: "extip:127.0.0.1",
 	})
 	if err != nil {
 		log.Fatalf("Failed to create Logos Storage node: %v", err)

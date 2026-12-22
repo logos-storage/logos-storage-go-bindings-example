@@ -38,6 +38,11 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # The Windows image doesn't have unzip any more
+      - name: Install unzip (Windows)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
+
       - name: Fetch artifacts
         env:
             OS: ${{ matrix.target.name }}
